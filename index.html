@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Sociologist Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Sociology 101 • Chapter 20</p>
+      <h1>City Sociologist Simulation</h1>
+      <p class="subtitle">Make choices about population, urbanization, migration, climate change, and environmental justice. Then explain your city through a sociological lens.</p>
+    </div>
+    <button id="startBtn">Start Simulation</button>
+  </header>
+
+  <main id="app" class="hidden">
+    <aside class="panel dashboard">
+      <h2>New Harmony Dashboard</h2>
+      <div class="year">Year <span id="year">1</span> of 5</div>
+      <div class="stat"><span>Population</span><strong id="population">250,000</strong></div>
+      <div class="meter"><label>Budget</label><div><span id="budgetBar"></span></div><b id="budget">50</b></div>
+      <div class="meter"><label>Happiness</label><div><span id="happinessBar"></span></div><b id="happiness">75</b></div>
+      <div class="meter"><label>Pollution</label><div><span id="pollutionBar"></span></div><b id="pollution">18</b></div>
+      <div class="meter"><label>Housing</label><div><span id="housingBar"></span></div><b id="housing">70</b></div>
+      <div class="meter"><label>Equity</label><div><span id="equityBar"></span></div><b id="equity">65</b></div>
+      <div id="badges" class="badges"></div>
+    </aside>
+
+    <section class="simulation">
+      <div class="top-row">
+        <div class="panel toolbox">
+          <h2>Drag Buildings</h2>
+          <p>Drag buildings onto the city map. Click a placed building or zone to learn its impact.</p>
+          <div class="building-tray">
+            <button class="building" draggable="true" data-type="housing">🏘️<span>Housing</span></button>
+            <button class="building" draggable="true" data-type="school">🏫<span>School</span></button>
+            <button class="building" draggable="true" data-type="hospital">🏥<span>Hospital</span></button>
+            <button class="building" draggable="true" data-type="transit">🚉<span>Transit</span></button>
+            <button class="building" draggable="true" data-type="park">🌳<span>Park</span></button>
+            <button class="building" draggable="true" data-type="industry">🏭<span>Industry</span></button>
+            <button class="building" draggable="true" data-type="landfill">🗑️<span>Landfill</span></button>
+          </div>
+        </div>
+
+        <div class="panel event-card">
+          <h2 id="eventTitle">Welcome to New Harmony</h2>
+          <p id="eventText">You are the city sociologist. Your job is to balance growth, quality of life, and fairness.</p>
+          <div id="choices" class="choices"></div>
+          <button id="nextEvent" class="secondary">Next Event</button>
+        </div>
+      </div>
+
+      <div class="panel map-wrap">
+        <div class="map-header">
+          <h2>Interactive City Map</h2>
+          <p>Drop buildings onto zones. Some choices improve the city; others create inequality.</p>
+        </div>
+        <div id="cityMap" class="city-map">
+          <div class="zone downtown" data-zone="Downtown"><span>Downtown</span></div>
+          <div class="zone wealthy" data-zone="Wealthy District"><span>Wealthy District</span></div>
+          <div class="zone middle" data-zone="Middle-Class Suburbs"><span>Middle-Class Suburbs</span></div>
+          <div class="zone lowincome" data-zone="Low-Income Neighborhood"><span>Low-Income Neighborhood</span></div>
+          <div class="zone industrial" data-zone="Industrial Edge"><span>Industrial Edge</span></div>
+          <div class="zone river" data-zone="River Commons"><span>River Commons</span></div>
+        </div>
+      </div>
+
+      <div class="panel reflection">
+        <h2>Sociological Reflection Log</h2>
+        <textarea id="reflection" placeholder="As you make decisions, explain what happened using sociology. Who benefited? Who was harmed? What would functionalists, conflict theorists, or symbolic interactionists notice?"></textarea>
+        <button id="finishBtn">Generate Final Report</button>
+        <div id="report" class="report hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
